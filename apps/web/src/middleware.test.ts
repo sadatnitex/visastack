@@ -84,6 +84,7 @@ describe('which requests the middleware sees', () => {
       '/icons/icon-192.png',
       '/icons/icon-maskable-512.png',
       '/favicon.ico',
+      '/robots.txt',
       '/_next/static/chunks/main.js',
       '/api/health/ready',
     ]) {

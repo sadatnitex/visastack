@@ -161,7 +161,7 @@ export function StatusView({
             ? t.node('status.statusStatusView.updatedUpdatedatThisPageChecksAgain', { updatedAt })
             : t.node('status.statusStatusView.loading')}
         </span>
-        {/* Not `disabled`: this page re-checks by itself every 15 seconds, and a button that
+        {/* Not `disabled`: this page re-checks by itself every minute, and a button that
             disables itself drops keyboard focus whenever that happens. */}
         <button
           type="button"

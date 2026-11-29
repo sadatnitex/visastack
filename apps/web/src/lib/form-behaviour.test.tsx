@@ -216,7 +216,7 @@ describe('the status page re-checking by itself', () => {
       .fn()
       .mockResolvedValueOnce(answer) // first check, live
       .mockResolvedValueOnce(answer) // first check, ready
-      .mockReturnValueOnce(second.promise) // the automatic check after 15 seconds, live
+      .mockReturnValueOnce(second.promise) // the automatic check after a minute, live
       .mockReturnValueOnce(second.promise); // ... and ready
     vi.stubGlobal('fetch', fetchMock);
     await act(async () => root.render(<StatusClient />));
@@ -229,7 +229,7 @@ describe('the status page re-checking by itself', () => {
     expect(document.activeElement).toBe(button);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(15000);
+      await vi.advanceTimersByTimeAsync(60000);
     });
 
     // The automatic check is under way and the button says so, without being disabled.

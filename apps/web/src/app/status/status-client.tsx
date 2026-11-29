@@ -56,8 +56,19 @@ export function StatusClient({
 
   useEffect(() => {
     void refresh();
-    const id = setInterval(() => void refresh(), 15000);
-    return () => clearInterval(id);
+    // Each refresh runs two server functions, one of them a database check, so a tab left open
+    // must stay cheap: check once a minute, and not at all while the tab is hidden.
+    const id = setInterval(() => {
+      if (!document.hidden) void refresh();
+    }, 60000);
+    const onVisible = () => {
+      if (!document.hidden) void refresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [refresh]);
 
   // A link to a place on this page (the footer's "About This Version") lands before the feature

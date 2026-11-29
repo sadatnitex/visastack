@@ -37,9 +37,9 @@ export const config = {
   // policy. API routes are left out: they return JSON or bytes and set their own
   // headers (`/api/blob/[key]` ships its own sandboxing policy). Next's static
   // assets and image optimizer are not documents, and neither are the installed app's icons
-  // (`/icons/`, plain images that need no policy or sign-in check; `favicon.ico` is left out for the
-  // same reason). `/manifest.webmanifest` and `/sw.js` stay in on purpose: the worker's own
+  // (`/icons/`, plain images that need no policy or sign-in check; `favicon.ico` and `robots.txt` are
+  // left out for the same reason, and `robots.txt` is asked for by every crawler). `/manifest.webmanifest` and `/sw.js` stay in on purpose: the worker's own
   // response policy governs what the worker may fetch. Which of these routes need a
   // signed-in session is decided by `isNeonProtectedPath`.
-  matcher: ['/((?!api/|_next/static/|_next/image|favicon.ico|icons/).*)'],
+  matcher: ['/((?!api/|_next/static/|_next/image|favicon.ico|robots.txt|icons/).*)'],
 };
